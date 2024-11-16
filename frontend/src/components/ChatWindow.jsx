@@ -73,7 +73,7 @@ export function ChatWindow() {
         console.log('data', data);
         setOldmessages(data);
       } catch (error) {
-        console.log('error', error);
+        console.log('error, det gick inte att hämta gamla meddelanden', error);
       }
     }
     getMessages();
@@ -128,7 +128,7 @@ export function ChatWindow() {
       </Sidebar>
       <SidebarInset>
         <div className="flex h-[calc(100vh-5rem)] flex-col">
-          <ScrollArea className="flex-1 p-4">
+          {/* <ScrollArea className="flex-1 p-4 bg-lime-200">
             {oldMessages?.messages &&
               oldMessages.messages.map((message) => (
                 <div
@@ -158,24 +158,61 @@ export function ChatWindow() {
                   </div>
                 </div>
               ))}
-          </ScrollArea>
+          </ScrollArea> */}
           <ScrollArea className="flex-1 p-4">
+					{oldMessages?.messages && oldMessages.messages.map((message)=>(
+							 <div
+							 key={`${message.id} + ${message.name} + ${message.user_id}`}
+							 className={`mb-4 flex ${
+								message.user_id === userId ? 'justify-end' : 'justify-start'
+							 }`}
+						 >
+							 <div
+								 className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
+									 message.name === user
+										 ? 'bg-blue-400 text-primary-foreground'
+										 : 'bg-muted'
+								 }`}
+							 >
+								 <Avatar className="h-8 w-8">
+									 {message.sender === 'mainUser' ? (
+										 <AvatarImage src={mainUser.avatar} alt={mainUser.name} />
+									 ) : (
+										 <AvatarImage
+											 src="/placeholder.svg?height=32&width=32"
+											 alt="Other User"
+										 />
+									 )}
+									 <AvatarFallback>
+										 {message.sender === 'mainUser' ? 'L' : 'O'}
+									 </AvatarFallback>
+								 </Avatar>
+								 <div className="flex flex-col">
+									 <p className="text-sm font-semibold">{message.name}</p>
+									 <p className="text-sm">{message.content}</p>
+									 {/* <span className="text-xs text-muted-foreground mt-1">
+										 {format(message.timestamp, 'HH:mm')}
+									 </span> */}
+								 </div>
+							 </div>
+						 </div>
+					 ))}
             {messages.map((message, index) => (
               <div
                 key={index}
                 className={`mb-4 flex ${
-                  message.sender === user ? 'justify-end' : 'justify-start'
+                  message.name === user ? 'justify-end' : 'justify-start'
                 }`}
               >
                 <div
                   className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
-                    message.sender === user
+                    message.name === user
                       ? 'bg-blue-400 text-primary-foreground'
                       : 'bg-muted'
                   }`}
                 >
                   <Avatar className="h-8 w-8">
-                    {message.sender === 'mainUser' ? (
+                    {message.name === user ? (
                       <AvatarImage src={mainUser.avatar} alt={mainUser.name} />
                     ) : (
                       <AvatarImage
