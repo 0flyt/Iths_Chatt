@@ -77,7 +77,7 @@ exports.loginUser = async (_request, response) => {
         .status(401)
         .json({ error: 'Ditt lösenord är inte korrekt!' });
     }
-    // console.log('rowns', rows[0].id, rows[0]._id);
+
     const token = jwt.sign({ userId: rows[0].id }, 'your-secret-key', {
       expiresIn: '1h',
     });
@@ -133,12 +133,7 @@ exports.updateUserStatus = async (_request, response) => {
         [isLoggedIn, user_id]
       );
     }
-    // response.json({
-    // 	message: `User status updated to ${isLoggedIn}`,
-    // 	user_id: user_id,
-    // 	newStatus: isLoggedIn,
-    // 	LoggedOut: last_active,
-    // });
+
   } catch (error) {
     console.error('Error updating user status:', error);
     response.status(500).json({ error: 'Internal server error' });
