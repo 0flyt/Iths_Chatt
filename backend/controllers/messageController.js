@@ -5,10 +5,8 @@ exports.getMessages = async (_request, response) => {
 		const { rows } = await client.query(
 			`select * from messages ORDER BY id DESC LIMIT 5`
 		);
-		console.log('rows', rows);
 		response.send({ messages: rows });
 	} catch (error) {
-		console.log('error', error);
 		response.send({ error: error });
 	}
 };

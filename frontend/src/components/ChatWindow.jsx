@@ -22,8 +22,8 @@ import {
 import AuthContext from '../AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-const socket = io.connect('http://localhost:4000');
-// const socket = io.connect('/');
+// const socket = io.connect('http://localhost:4000');
+const socket = io.connect('/');
 
 export function ChatWindow() {
 	const { user, userId, userInfo } = useContext(AuthContext);

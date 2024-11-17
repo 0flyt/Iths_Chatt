@@ -25,7 +25,6 @@ export default function Login() {
 		password: z.string().min(1, 'fyll i ditt lösenord'),
 	});
 	const onSubmit = async (data) => {
-		console.log('data', data.username);
 		try {
 			const response = await fetch('/api/login', {
 				method: 'POST',
@@ -40,24 +39,20 @@ export default function Login() {
 			});
 
 			const answer = await response.json();
-			console.log('answer.userInfo :>> ', answer.userInfo);
-			console.log('svar1', answer);
-			console.log('svar2', answer.apa);
-			console.log(answer);
+
 			if (answer.error) {
 				alert('nu gick det på tok är det verkligen rätt uppgifter');
 			} else {
 				setToken(answer.token);
 				setUser(data.username);
 				setUserInfo(answer.userInfo);
-				console.log('userInfo :>> ', answer.userInfo);
 			}
 			if (!answer.id) {
 				throw new Error('User ID saknas i svaret från servern');
 			} else {
 				try {
 					const updateAnswer = await updateUserStatus(answer.id);
-					console.log('User status updated:', updateAnswer);
+
 					setUserId(answer.id);
 					localStorage.setItem('id', answer.id);
 					localStorage.setItem('user', data.username);
