@@ -42,7 +42,6 @@ exports.registerUser = async (request, response) => {
 
 		// Commit transaction
 		await client.query('COMMIT');
-
 		response.status(200).send({
 			message: 'En ny användare har lagts till!',
 			username: username,
@@ -141,8 +140,16 @@ exports.updateUserStatus = async (_request, response) => {
 
 exports.deleteUser = async (request, response) => {
 	const { userId } = request.body;
+	if (!userId) {
+		return response.status(400).json({ error: 'UserId saknas' });
+	}
 	try {
-		await client.query('DELETE FROM users WHERE id =  $1', [userId]);
+		const result = await client.query('DELETE FROM users WHERE id =  $1', [
+			userId,
+		]);
+		if (result.rowCount === 0) {
+			return response.status(404).json({ error: 'Ingen användare' });
+		}
 		response.status(200).json({
 			message: 'Användare borttagen!',
 		});
