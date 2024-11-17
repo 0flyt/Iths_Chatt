@@ -28,3 +28,7 @@ CREATE TABLE messages (
     content TEXT NOT NULL,
     sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX users_user_name ON users (username);
+INSERT INTO users (username, firstName, lastName, password_hash, email, adress, postalnr, consent)
+VALUES
+('johndoe', 'John', 'Doe', 'hashedpassword123', 'johndoe@example.com', 'Main Street 123', '12345', true);
