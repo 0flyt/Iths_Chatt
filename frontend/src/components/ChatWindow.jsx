@@ -22,20 +22,18 @@ import {
 import AuthContext from '../AuthContext';
 import { useNavigate } from 'react-router-dom';
 
-// const socket = io.connect('http://localhost:4000');
-const socket = io.connect('/');
+const socket = io.connect('http://localhost:4000');
+// const socket = io.connect('/');
 
 export function ChatWindow() {
 	const { user, userId, userInfo } = useContext(AuthContext);
 	const navigate = useNavigate();
-
 	// this user
 	const mainUser = {
 		name: user,
 		email: userInfo.email,
 		avatar: '/placeholder.svg?height=32&width=32',
 	};
-
 	const [messages, setMessages] = useState([]);
 	const [oldMessages, setOldmessages] = useState([]);
 	const [message, setMessage] = useState('');
@@ -165,43 +163,49 @@ export function ChatWindow() {
 					</ScrollArea> */}
 					{/* <ScrollArea className="flex-1 p-4"> */}
 					<ScrollArea className="flex-1 p-4">
-					{oldMessages?.messages && oldMessages.messages.map((message)=>(
-               <div
-               key={`${message.id} + ${message.name} + ${message.user_id}`}
-               className={`mb-4 flex ${
-                message.sender_id === userId ? 'justify-end' : 'justify-start'
-               }`}
-             >
-               <div
-                 className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
-                   message.sender_id === userId
-                     ? 'bg-blue-400 text-primary-foreground'
-                     : 'bg-muted'
-                 }`}
-               >
-                 <Avatar className="h-8 w-8">
-                   {message.sender_id === userId ? (
-                     <AvatarImage src={mainUser.avatar} alt={mainUser.name} />
-                   ) : (
-                     <AvatarImage
-                       src="/placeholder.svg?height=32&width=32"
-                       alt="Other User"
-                     />
-                   )}
-                   <AvatarFallback>
-                     {message.sender === 'mainUser' ? 'L' : 'O'}
-                   </AvatarFallback>
-                 </Avatar>
-                 <div className="flex flex-col">
-                   <p className="text-sm font-semibold">{message.name}</p>
-                   <p className="text-sm">{message.content}</p>
-                   <span className="text-xs text-muted-foreground mt-1">
-                     {format(message.sent_at, 'HH:mm')}
-                   </span>
-                 </div>
-               </div>
-             </div>
-           ))}
+						{oldMessages?.messages &&
+							oldMessages.messages.map((message) => (
+								<div
+									key={`${message.id} + ${message.name} + ${message.user_id}`}
+									className={`mb-4 flex ${
+										message.sender_id === userId
+											? 'justify-end'
+											: 'justify-start'
+									}`}
+								>
+									<div
+										className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
+											message.sender_id === userId
+												? 'bg-blue-400 text-primary-foreground'
+												: 'bg-muted'
+										}`}
+									>
+										<Avatar className="h-8 w-8">
+											{message.sender_id === userId ? (
+												<AvatarImage
+													src={mainUser.avatar}
+													alt={mainUser.name}
+												/>
+											) : (
+												<AvatarImage
+													src="/placeholder.svg?height=32&width=32"
+													alt="Other User"
+												/>
+											)}
+											<AvatarFallback>
+												{message.sender === 'mainUser' ? 'L' : 'O'}
+											</AvatarFallback>
+										</Avatar>
+										<div className="flex flex-col">
+											<p className="text-sm font-semibold">{message.name}</p>
+											<p className="text-sm">{message.content}</p>
+											<span className="text-xs text-muted-foreground mt-1">
+												{format(message.sent_at, 'HH:mm')}
+											</span>
+										</div>
+									</div>
+								</div>
+							))}
 						{messages.map((message, index) => (
 							<div
 								key={index}

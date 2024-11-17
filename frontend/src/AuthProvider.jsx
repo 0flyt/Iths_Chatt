@@ -25,9 +25,9 @@ export default function AuthProvider({ children }) {
 		const savedUser = localStorage.getItem('user');
 		const savedToken = localStorage.getItem('token');
 		const savedId = localStorage.getItem('id');
-		const savedUserInfo = localStorage.getItem('userInfo');
-
-		if (savedUserInfo) {
+		const savedUserInfoString = localStorage.getItem('userinfo');
+		if (savedUserInfoString) {
+			const savedUserInfo = JSON.parse(savedUserInfoString);
 			setUserInfo(savedUserInfo);
 		}
 
