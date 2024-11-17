@@ -22,7 +22,7 @@ export default function Logout() {
 		localStorage.removeItem('user');
 		localStorage.removeItem('token');
 		localStorage.removeItem('id');
-		localStorage.removeItem('userInfo');
+		localStorage.removeItem('userinfo');
 		navigate('/login');
 	};
 
