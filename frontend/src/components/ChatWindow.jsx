@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import { useEffect, useState, useContext } from 'react';
 import io from 'socket.io-client';
-import { MessageSquare, Send, Settings, User } from 'lucide-react';
+import { MessageSquare, Send, User, Image } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -20,17 +20,19 @@ import {
 	SidebarRail,
 } from './ui/sidebar';
 import AuthContext from '../AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 // const socket = io.connect('http://localhost:4000');
 const socket = io.connect('/');
 
 export function ChatWindow() {
-	const { user, userId } = useContext(AuthContext);
+	const { user, userId, userInfo } = useContext(AuthContext);
+	const navigate = useNavigate();
 
 	// this user
 	const mainUser = {
 		name: user,
-		email: `${user}@example.com`,
+		email: userInfo.email,
 		avatar: '/placeholder.svg?height=32&width=32',
 	};
 
@@ -115,10 +117,13 @@ export function ChatWindow() {
 							</SidebarMenuItem>
 							<SidebarMenuItem>
 								<SidebarMenuButton asChild>
-									<a href="#">
-										<Settings className="mr-2 h-4 w-4" />
-										Inställningar
-									</a>
+									<div
+										className="flex items-center cursor-pointer"
+										onClick={() => navigate('/bildgalleri')}
+									>
+										<Image className="mr-2 h-4 w-4" />
+										<span>Bildgalleri</span>
+									</div>
 								</SidebarMenuButton>
 							</SidebarMenuItem>
 						</SidebarMenu>
@@ -128,7 +133,7 @@ export function ChatWindow() {
 			</Sidebar>
 			<SidebarInset>
 				<div className="flex h-[calc(100vh-5rem)] flex-col">
-					<ScrollArea className="flex-1 p-4">
+					{/* <ScrollArea className="flex-1 p-4">
 						{oldMessages?.messages &&
 							oldMessages.messages.map((message) => (
 								<div
@@ -138,7 +143,6 @@ export function ChatWindow() {
 									}`}
 								>
 									<p>{message.id}</p>
-
 									<Avatar className="h-8 w-8">
 										{message.sender === 'mainUser' ? (
 											<AvatarImage src={mainUser.avatar} alt={mainUser.name} />
@@ -158,24 +162,62 @@ export function ChatWindow() {
 									</div>
 								</div>
 							))}
-					</ScrollArea>
+					</ScrollArea> */}
+					{/* <ScrollArea className="flex-1 p-4"> */}
 					<ScrollArea className="flex-1 p-4">
+					{oldMessages?.messages && oldMessages.messages.map((message)=>(
+               <div
+               key={`${message.id} + ${message.name} + ${message.user_id}`}
+               className={`mb-4 flex ${
+                message.sender_id === userId ? 'justify-end' : 'justify-start'
+               }`}
+             >
+               <div
+                 className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
+                   message.sender_id === userId
+                     ? 'bg-blue-400 text-primary-foreground'
+                     : 'bg-muted'
+                 }`}
+               >
+                 <Avatar className="h-8 w-8">
+                   {message.sender_id === userId ? (
+                     <AvatarImage src={mainUser.avatar} alt={mainUser.name} />
+                   ) : (
+                     <AvatarImage
+                       src="/placeholder.svg?height=32&width=32"
+                       alt="Other User"
+                     />
+                   )}
+                   <AvatarFallback>
+                     {message.sender === 'mainUser' ? 'L' : 'O'}
+                   </AvatarFallback>
+                 </Avatar>
+                 <div className="flex flex-col">
+                   <p className="text-sm font-semibold">{message.name}</p>
+                   <p className="text-sm">{message.content}</p>
+                   <span className="text-xs text-muted-foreground mt-1">
+                     {format(message.sent_at, 'HH:mm')}
+                   </span>
+                 </div>
+               </div>
+             </div>
+           ))}
 						{messages.map((message, index) => (
 							<div
 								key={index}
 								className={`mb-4 flex ${
-									message.sender === user ? 'justify-end' : 'justify-start'
+									message.name === user ? 'justify-end' : 'justify-start'
 								}`}
 							>
 								<div
 									className={`flex max-w-[80%] items-start gap-3 rounded-lg p-4 ${
-										message.sender === user
+										message.name === user
 											? 'bg-blue-400 text-primary-foreground'
 											: 'bg-muted'
 									}`}
 								>
 									<Avatar className="h-8 w-8">
-										{message.sender === 'mainUser' ? (
+										{message.name === user ? (
 											<AvatarImage src={mainUser.avatar} alt={mainUser.name} />
 										) : (
 											<AvatarImage
@@ -184,7 +226,7 @@ export function ChatWindow() {
 											/>
 										)}
 										<AvatarFallback>
-											{message.sender === 'mainUser' ? 'L' : 'O'}
+											{message.name === user ? 'L' : 'O'}
 										</AvatarFallback>
 									</Avatar>
 									<div className="flex flex-col">
